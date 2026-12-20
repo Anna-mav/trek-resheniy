@@ -48,7 +48,117 @@ span{display:inline-block;background:var(--lime);padding:6px 12px;border-radius:
 #card{padding-top:120px}.pair,.fields{grid-template-columns:1fr 1fr;align-items:start}.fields{gap:16px}.fields>div{padding:21px;font-size:15px;min-height:130px}.fields h3{margin:8px 0;font-size:19px}.journal{font-size:13px}.bar h3{margin:5px 0 0}.entry{background:#f7f2e0;border-radius:18px;margin:12px 0;padding:20px;font-size:14px}.entry h3{font-size:18px;margin:8px 0}.entry:nth-child(2){background:#f4f8dc}.entry:nth-child(3) span{background:#e4dafc}.entry:nth-child(4) span{background:#e7e1d6}
 #who .grid{margin-top:56px;row-gap:50px}#who .grid>div{border-top:3px solid #ffc29e;padding-top:16px}#who .grid>div:nth-child(2){border-color:#e4dafc}#who .grid>div:nth-child(3){border-color:var(--lime)}#who .grid>div:nth-child(n+4){border:none;font-size:15px;padding:24px}#who .grid>div:nth-child(n+4) h3{font-size:17px}
 .invite{margin:0 var(--inner) 120px;padding:64px;border-radius:32px}.invite p{max-width:600px;font-size:18px;margin:20px 0 36px}i{display:flex;flex:none}i:before,i:after{content:'';width:126px;height:164px;border:3px solid var(--green);border-radius:20px}i:after{background:var(--green)}footer{margin:0 var(--inner);border-top:1px solid var(--line);padding:32px 0 56px;align-items:flex-start;font-size:14px;line-height:1.6}footer p{max-width:420px;margin-top:10px}footer>div+div{text-align:right}
-@media(max-width:1100px){.pair{grid-template-columns:1fr}.intro h2{max-width:58%}.grid{gap:14px}.invite i{display:none}.bar{flex-wrap:wrap}#how .grid>div{padding:19px}.problem h2,#how h2,h2{font-size:36px}#how,.problem{min-height:0}.problem .grid{margin-top:70px}#card{padding-top:40px}}
-@media(max-width:850px){header{flex-wrap:wrap;height:auto;gap:18px;padding:18px 0}nav{order:3;width:100%;justify-content:center;gap:10px;font-size:14px}.logo{font-size:16px}.btn{font-size:14px;padding:15px 19px}header .btn{padding:12px 15px;gap:5px}.grid{grid-template-columns:1fr}.intro,.demo,footer{flex-direction:column;align-items:stretch}.intro h2,.intro p,.demo>div,article{width:100%;max-width:none}.intro,#how .intro{margin-bottom:32px}#how .grid>div{min-height:0;padding:26px}#how h3{margin:20px 0 10px}.demo{padding:22px}.demo>div{padding:0}.demo>div h3{margin:20px 0}strong{margin-top:18px;padding-top:16px}.action{align-items:flex-start;flex-direction:column;gap:12px}.problem .grid,#who .grid{margin-top:34px;row-gap:22px}.problem,.hero,#how,section{padding:48px 5%}#card{padding-top:24px}.invite{padding:32px 22px;margin:10px 5% 52px}footer>div+div{text-align:left}h1{font-size:5.95vw;line-height:1.28}.problem h2,#how h2,h2{font-size:clamp(23px,5.55vw,36px)}.hero>p,.demo,.problem .intro p,#how .intro p{font-size:18px}article h3{font-size:21px}.journal,article{padding:18px}.bar{gap:14px}#how .intro{align-items:start}}
-@media(max-width:540px){.fields{grid-template-columns:1fr}.fields>div{min-height:0}small{font-size:11px}.demo{padding:15px}.demo>div h3,.problem h3,#how h3{font-size:21px}.bar .btn{width:100%}article span{display:table;margin-bottom:6px}.entry{padding:14px}header .btn{font-size:13px}.logo{font-size:14px}.btn img{flex-shrink:0}}
-
+/* Fluid type and content widths */
+body{overflow-wrap:anywhere}
+section,header,footer{scroll-margin-top:1rem}
+h1,h2,h3{text-wrap:balance}
+h1{font-size:clamp(1.375rem,6.95vw,4.75rem);line-height:1.22;margin:clamp(20px,3vw,34px) 0 clamp(14px,2vw,22px)}
+h2{font-size:clamp(1.5rem,3.6vw,2.5rem)}
+.problem h2,#how h2{font-size:clamp(1.375rem,4vw,3.0625rem)}
+.hero>p{font-size:clamp(1.06rem,2.2vw,1.4375rem);text-wrap:pretty}
+.btn{max-width:100%;min-height:44px;white-space:normal;text-align:center;flex-shrink:0}
+.btn img{flex:none}
+nav,footer,.bar,.action{flex-wrap:wrap}
+nav a{display:inline-flex;align-items:center;min-height:44px}
+nav{align-items:center}
+:focus-visible{outline:3px solid #9774df;outline-offset:4px}
+.grid,.fields,.pair{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fields,.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid>div,.pair>div,.fields>div,.intro>*,article,.demo>div,footer>div,.bar>div,.invite>div{min-width:0}
+.intro h2{max-width:58%}
+.intro p{flex:none}
+.bar{gap:16px}
+.demo{gap:clamp(16px,3vw,44px)}
+article h3{font-size:clamp(1.125rem,2.3vw,1.625rem)}
+.problem h3,#how h3{font-size:clamp(1.125rem,2.1vw,1.5625rem)}
+.grid{gap:clamp(14px,1.6vw,22px)}
+#how .grid>div{padding:clamp(16px,2vw,30px)}
+#who h3{font-size:clamp(1.125rem,1.85vw,1.3125rem)}
+@media(max-width:1160px){
+  .pair{grid-template-columns:1fr;gap:24px}
+  .fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fields>div{min-height:0;padding:18px}
+  .fields{align-items:stretch}
+  .invite{padding:clamp(28px,5vw,58px)}
+  .invite i{display:none}
+  .problem,#how,.demo,#how .grid>div{min-height:0}
+  .problem .grid{margin-top:clamp(36px,6vw,70px)}
+  #how h3{margin:36px 0 18px}
+  .intro,#how .intro{margin-bottom:40px}
+  #card{padding-top:32px}
+  .problem,.hero,#how{padding-block:clamp(44px,6vw,68px)}
+  section{padding-bottom:72px}
+  .invite{margin-bottom:72px}
+  .demo{padding:24px;font-size:20px}
+  .demo>div{padding-top:8px}
+  article{padding:20px}
+  .logo{font-size:18px}
+  nav{gap:12px}
+  .btn{padding:15px 20px;font-size:15px}
+  header{height:auto;min-height:88px;gap:14px;flex-wrap:wrap}
+}
+@media(max-width:900px){
+  header{padding:14px 0 6px;gap:6px 12px}
+  nav{order:3;width:100%;justify-content:center;gap:clamp(4px,1.7vw,14px);font-size:14px}
+  .intro,#how .intro{flex-direction:column;align-items:stretch;gap:14px;margin-bottom:28px}
+  .intro h2,.intro p{width:100%;max-width:100%}
+  .intro p,.problem .intro p,#how .intro p{font-size:18px;padding-top:0}
+  .problem h2,#how h2,h2{font-size:clamp(1.375rem,6.85vw,2.25rem)}
+  .demo>div h3{font-size:21px;margin:22px 0}
+  strong{margin-top:20px;padding-top:18px;font-size:17px}
+  .demo{font-size:18px;padding:18px}
+  .demo>div{width:42%}
+  article{width:54%}
+  #who .grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px;row-gap:24px}
+  #who .grid>div:nth-child(3),#who .grid>div:last-child{grid-column:1/-1}
+  #how .grid>div{font-size:16px}
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .action{gap:14px;margin:24px 0 30px}
+  .journal{padding:22px}
+  footer{flex-direction:column;align-items:stretch;gap:24px}
+  footer>div+div{text-align:left}
+}
+@media(max-width:740px){
+  .grid{grid-template-columns:1fr}
+  .action,.demo{flex-direction:column;align-items:stretch}
+  .action{align-items:flex-start;gap:10px}
+  .demo>div,article{width:100%;max-width:none}
+  .demo>div{padding-top:0}
+  #how .grid>div{padding:22px}
+  #how h3{margin:14px 0 8px}
+  .problem .grid{padding-top:24px;gap:22px}
+  .problem label{margin-bottom:8px}
+  .problem h3{margin-bottom:0}
+  #how,.problem,.hero,section{padding:44px 5%}
+  #card{padding-top:12px}
+  .invite{margin:8px 5% 48px;padding:28px 22px;border-radius:22px}
+  .invite p{margin:16px 0 24px;font-size:17px}
+  .journal,article{padding:16px}
+  .entry{padding:14px}
+  .bar{gap:12px}
+  .bar .btn{width:100%}
+}
+@media(max-width:540px){
+  .fields,#who .grid{grid-template-columns:1fr;gap:14px}
+  .fields>div,#who .grid>div:nth-child(n+4){padding:18px}
+  .fields h3{margin:4px 0}
+  .hero{padding-top:28px}
+  .logo{font-size:clamp(14px,3.85vw,18px)}
+  header .btn{padding:10px 12px;font-size:13px;gap:5px}
+  .btn img{width:18px;height:18px}
+  .action .btn,.invite .btn,footer .btn{width:100%}
+  .action{align-items:stretch}
+  small{font-size:11px;padding:8px 12px}
+  .demo{padding:14px;border-radius:20px}
+  article{border-radius:16px}
+  article span{display:table;margin-bottom:8px}
+  footer{padding:28px 0 36px}
+  .btn.outline{padding-inline:10px;gap:8px;font-size:14px}
+}
+@media(max-width:360px){
+  nav{font-size:13px;gap:4px}
+  .logo{font-size:13px}
+  .demo,.journal{padding:12px}
+  main .btn{padding-inline:10px;font-size:14px}
+  .invite{padding:24px 16px}
+}
