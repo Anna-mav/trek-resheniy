@@ -162,3 +162,40 @@ article h3{font-size:clamp(1.125rem,2.3vw,1.625rem)}
   main .btn{padding-inline:10px;font-size:14px}
   .invite{padding:24px 16px}
 }
+
+/* Large displays: widen the layout while keeping paragraphs readable. */
+@media (min-width: 1440px) {
+  body {
+    --pad:max(calc(14.5% - 144.8px), (100% - 2160px)/2);
+    --inner:calc(var(--pad) + 16px);
+    --scale:clamp(16px, calc(12px + .278vw), 20px);
+    font-size:var(--scale);
+  }
+  header {height:clamp(105px,9vh,132px)}
+  .logo {font-size:clamp(21px,1.16vw,28px)}
+  nav,.action,footer {font-size:clamp(15px,.85vw,20px)}
+  nav {gap:clamp(18px,1.1vw,30px)}
+  .btn {font-size:var(--scale);padding:.98em 1.58em}
+  small,label,b {font-size:clamp(14px,.75vw,18px)}
+  .hero {padding-block:clamp(42px,5.1vh,86px)}
+  h1 {font-size:clamp(76px,calc(40px + 2.5vw),108px);line-height:1.14;margin:clamp(22px,2.3vh,36px) 0 18px}
+  .hero>p {font-size:clamp(23px,1.24vw,30px);max-width:35em}
+  .action {margin:clamp(24px,2.5vh,36px) 0 clamp(30px,3vh,46px)}
+  .demo {padding:clamp(24px,2.3vh,38px) 5%;min-height:0;font-size:clamp(23px,1.3vw,30px)}
+  .demo>div {align-self:center;padding:0;width:46%}
+  .demo>div h3 {font-size:1.14em;margin:1.1em 0}
+  strong {font-size:.86em}
+  article {width:clamp(440px,39%,760px);padding:1.45em 1.8em;font-size:clamp(13px,.76vw,18px)}
+  article h3 {font-size:clamp(26px,1.48vw,36px)}
+  article p,.entry,.fields>div,#who .grid>div:nth-child(n+4) {font-size:var(--scale)}
+  span,.journal {font-size:clamp(13px,.74vw,18px)}
+  .problem h2,#how h2,h2 {font-size:clamp(42px,2.7vw,66px);max-width:19em}
+  .intro h2 {max-width:58%}
+  .intro p,.problem .intro p,#how .intro p,.invite p,#how .grid>div {font-size:clamp(20px,1.1vw,26px)}
+  .invite p {max-width:35em}
+  .grid,.pair {gap:clamp(22px,1.5vw,40px)}
+  h3,.fields h3,.entry h3,#who h3,#who .grid>div:nth-child(n+4) h3 {font-size:clamp(21px,1.1vw,27px)}
+  #how h3,.problem h3 {font-size:clamp(25px,1.35vw,34px)}
+  .fields>div {min-height:8.5em}
+  footer p {max-width:30em}
+}
